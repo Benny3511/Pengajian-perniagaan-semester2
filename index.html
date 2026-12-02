@@ -370,6 +370,47 @@
     color: #fff;
   }
 
+  /* Subview spacing when main header is hidden (Menu Utama Sahaja) */
+  body.in-subview main {
+    margin-top: 8px;
+  }
+
+  /* Frozen / Sticky Navigation, Search, Memorize & Subtopics Bar in Notes View (Modul 1 - Modul 4: Bab 4 - Bab 7) */
+  .notes-sticky-header {
+    position: sticky;
+    top: var(--header-height, 0px);
+    z-index: 95;
+    background: rgba(240, 245, 250, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 12px 10px;
+    margin: -8px -12px 16px;
+    border-radius: 0 0 16px 16px;
+    border-bottom: 2px solid rgba(13, 148, 136, 0.25);
+    box-shadow: 0 10px 24px rgba(15, 41, 66, 0.12);
+  }
+  .notes-sticky-header .nav-bar {
+    padding: 9px 14px;
+    margin-bottom: 10px;
+  }
+  .notes-sticky-header .notes-toolbar {
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    gap: 10px;
+  }
+  .notes-sticky-header .search-input {
+    padding: 8px 13px;
+    font-size: 0.9rem;
+  }
+  .notes-sticky-header .subtopic-pills {
+    margin-bottom: 0;
+    gap: 7px;
+  }
+  .notes-sticky-header .pill {
+    padding: 5px 12px;
+    font-size: 0.8rem;
+  }
+
   .section-block {
     border: 2px solid transparent;
     background:
@@ -519,7 +560,7 @@
 
   .quiz-sticky-bar {
     position: sticky;
-    top: 68px;
+    top: calc(var(--header-height, 0px) + 8px);
     z-index: 90;
     border: 2px solid transparent;
     background:
@@ -925,7 +966,7 @@
      ========================================================================== */
   .sv-hud {
     position: sticky;
-    top: 68px;
+    top: calc(var(--header-height, 0px) + 8px);
     z-index: 95;
     border: 2.5px solid transparent;
     background:
@@ -1328,20 +1369,66 @@
   }
 
   @media (max-width: 640px) {
+    body.in-subview main { margin-top: 4px; padding: 0 10px 32px; }
     .brand-title h1 { font-size: 0.95rem; }
-    .quiz-sticky-bar { top: 60px; padding: 10px 12px; }
+    .quiz-sticky-bar { top: calc(var(--header-height, 0px) + 6px); padding: 9px 11px; }
+    .sv-hud { top: calc(var(--header-height, 0px) + 6px); padding: 10px 12px; }
+    .notes-sticky-header {
+      padding: 6px 8px 8px;
+      margin: -4px -10px 12px;
+      border-radius: 0 0 12px 12px;
+    }
+    .notes-sticky-header .nav-bar {
+      padding: 6px 8px;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+    .notes-sticky-header .nav-bar .btn-sm {
+      padding: 5px 8px;
+      font-size: 0.75rem;
+    }
+    .notes-sticky-header .notes-toolbar {
+      padding: 6px 8px;
+      margin-bottom: 6px;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+    .notes-sticky-header .search-input {
+      min-width: 0;
+      width: 100%;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .notes-sticky-header .notes-toolbar .btn {
+      padding: 6px 9px;
+      font-size: 0.75rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .notes-sticky-header .subtopic-pills {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      gap: 5px;
+    }
+    .notes-sticky-header .pill {
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+    }
   }
 </style>
 </head>
 <body>
 
-<header>
+<header id="mainHeader">
   <div class="header-inner">
     <div class="brand" onclick="goHome()">
-      <div class="brand-badge">946/2</div>
       <div class="brand-title">
         <h1>NOTA PENGAJIAN PERNIAGAAN SEMESTER 2: FUNGSI-FUNGSI PERNIAGAAN</h1>
-        <p>Nota Padat, Kuiz Interaktif &amp; Rujukan Peperiksaan</p>
+        <p>STPM Kohort 2026 • Nota Padat, Kuiz Interaktif &amp; Rujukan Peperiksaan</p>
       </div>
     </div>
     <div class="header-actions">
@@ -1349,7 +1436,6 @@
         <span class="dot dot-local"></span>
         <span id="connStatusText">Menyemak sambungan...</span>
       </div>
-      <button class="btn btn-header" onclick="goHome()">🏠 HOME</button>
       <button class="btn btn-header" onclick="openScoreboard(appState.quizId || 'penuh_survival')">🏆 SCORE BOARD</button>
       <button id="teacherSettingsBtn" class="btn btn-header" style="display:none;" onclick="openTeacherModal()">⚙️ Tetapan Guru</button>
     </div>
@@ -1862,7 +1948,7 @@ function updateConnectionBadge() {
   if (!online) {
     badge.innerHTML = '<span class="dot dot-offline"></span><span>Mod Luar Talian (Offline)</span>';
   } else if (url) {
-    badge.innerHTML = '<span class="dot dot-online"></span><span>Dalam Talian (Score Board Global)</span>';
+    badge.innerHTML = '<span class="dot dot-online"></span><span>Dalam Talian</span>';
   } else {
     badge.innerHTML = '<span class="dot dot-local"></span><span>Dalam Talian (Rekod Peranti)</span>';
   }
@@ -1990,11 +2076,7 @@ function renderHome() {
     <div class="hero-banner">
       <div>
         <h2>Selamat Datang ke Portal PdP Pengajian Perniagaan Semester 2</h2>
-        <p>Mengandungi nota padat berpandukan Huraian Sukatan Pelajaran (HSP) STPM 2026, bank 500 soalan kuiz interaktif, permainan minda <strong>Teka Silang Kata</strong> &amp; <strong>Cari Perkataan Tersembunyi</strong> bagi setiap bab dan ujian keseluruhan, soalan STPM sebenar 2026, serta panduan teknik menjawab.</p>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn btn-rose" onclick="openQuizSetup('penuh_survival')">🔥 Cabaran Mod Survival</button>
-        <button class="btn btn-gold" onclick="openScoreboard('penuh_survival')">🏆 Score Board Pelajar</button>
+        <p>Mengandungi nota padat berpandukan Huraian Sukatan Pelajaran, Kuiz dan aktiviti interaktif, Koleksi soalan STPM sebenar, serta panduan teknik menjawab soalan</p>
       </div>
     </div>
 
@@ -2178,35 +2260,39 @@ function renderNotes() {
   }
 
   root.innerHTML = `
-    <div class="nav-bar">
-      <div class="nav-group">
-        <button class="btn btn-outline btn-sm" onclick="goHome()">⬅️ BACK</button>
-        <button class="btn btn-navy btn-sm" onclick="goHome()">🏠 HOME</button>
-        <strong style="color:var(--primary);margin-left:6px;">${escapeHtml(bab.kod)}: ${escapeHtml(bab.tajuk)}</strong>
+    <div class="notes-sticky-header" id="notesStickyHeader">
+      <div class="nav-bar">
+        <div class="nav-group">
+          <button class="btn btn-outline btn-sm" onclick="goHome()">⬅️ BACK</button>
+          <button class="btn btn-navy btn-sm" onclick="goHome()">🏠 HOME</button>
+          <strong style="color:var(--primary);margin-left:6px;">${escapeHtml(bab.kod)}: ${escapeHtml(bab.tajuk)}</strong>
+        </div>
+        <div class="nav-group">
+          <button class="btn btn-primary btn-sm" onclick="openQuizMenu('${appState.activeBab}')">✍️ Kuiz &amp; Permainan ${escapeHtml(bab.kod)}</button>
+        </div>
       </div>
-      <div class="nav-group">
-        <button class="btn btn-primary btn-sm" onclick="openQuizMenu('${appState.activeBab}')">✍️ Kuiz &amp; Permainan ${escapeHtml(bab.kod)}</button>
+
+      <div class="notes-toolbar">
+        <input type="text" id="noteSearchInput" class="search-input" placeholder="🔍 Cari fakta khusus atau huraian dalam ${escapeHtml(bab.kod)}..." value="${escapeHtml(appState.searchQuery)}" oninput="handleNoteSearch(this.value)">
+        <button class="btn ${appState.memorizeMode ? 'btn-gold' : 'btn-outline'}" onclick="toggleMemorizeMode()" title="Sembunyikan huraian untuk menguji hafalan">
+          ${appState.memorizeMode ? '👁️ Hafalan: AKTIF' : '🧠 Mod Hafalan'}
+        </button>
       </div>
-    </div>
 
-    <div class="notes-toolbar">
-      <input type="text" id="noteSearchInput" class="search-input" placeholder="🔍 Cari fakta khusus atau huraian dalam ${escapeHtml(bab.kod)}..." value="${escapeHtml(appState.searchQuery)}" oninput="handleNoteSearch(this.value)">
-      <button class="btn ${appState.memorizeMode ? 'btn-gold' : 'btn-outline'}" onclick="toggleMemorizeMode()">
-        ${appState.memorizeMode ? '👁️ Mod Hafalan AKTIF (Klik Kad Untuk Semak)' : '🧠 Aktifkan Mod Hafalan'}
-      </button>
+      <div class="subtopic-pills">${pillsHtml}</div>
     </div>
-
-    <div class="subtopic-pills">${pillsHtml}</div>
 
     <div class="${appState.memorizeMode ? 'memorize-hide' : ''}">
       ${contentHtml}
     </div>
   `;
+  syncStickyHeaderOffset();
 }
 
 function setSubFilter(kod) {
   appState.activeSubFilter = kod;
   renderNotes();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function handleNoteSearch(val) {
@@ -4504,7 +4590,24 @@ function clearGoogleScriptUrl() {
 // ============================================================================
 // MAIN RENDER DISPATCHER
 // ============================================================================
+function syncStickyHeaderOffset() {
+  const hdr = document.getElementById('mainHeader') || document.querySelector('header');
+  const isHome = (appState.view === 'home');
+  document.body.classList.toggle('in-subview', !isHome);
+  if (hdr) {
+    if (isHome) {
+      hdr.style.display = '';
+      document.documentElement.style.setProperty('--header-height', hdr.offsetHeight + 'px');
+    } else {
+      hdr.style.display = 'none';
+      document.documentElement.style.setProperty('--header-height', '0px');
+    }
+  }
+}
+window.addEventListener('resize', syncStickyHeaderOffset);
+
 function render() {
+  syncStickyHeaderOffset();
   updateConnectionBadge();
   switch (appState.view) {
     case 'home': renderHome(); break;
