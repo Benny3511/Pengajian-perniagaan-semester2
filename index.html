@@ -2623,7 +2623,7 @@ function renderFlashcards() {
   if (!deck.length) {
     root.innerHTML = `
       <div class="nav-bar"><div class="nav-group">
-        <button class="btn btn-outline btn-sm" onclick="goHome()">⬅️ HOME</button>
+        <button class="btn btn-outline btn-sm" onclick="goHome()">⬅️ BACK</button>
       </div></div>
       <div class="hero-banner"><div><h2>🎉 Tahniah! Ulang kaji selesai</h2>
         <p>Semua kad dalam sesi ini telah ditandakan sebagai sudah hafal.</p></div></div>
@@ -2631,7 +2631,7 @@ function renderFlashcards() {
         <h3 style="color:#0f766e;">${appState.flashMastered} kad dihafal</h3>
         <p>Anda telah menguasai semua kad yang dipilih.</p>
         <button class="btn btn-primary" onclick="openFlashcards('${appState.flashModule}')">🔁 Ulang Semua Kad</button>
-        <button class="btn btn-outline" onclick="goHome()">Kembali ke Menu Utama</button>
+        <button class="btn btn-outline" onclick="goHome()">HOME</button>
       </div>`;
     syncStickyHeaderOffset();
     return;
